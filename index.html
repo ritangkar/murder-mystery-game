@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Christmas Alibi</title>
+<meta name="theme-color" content="#14151A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alibi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body class="landing">
+<main>
+  <p class="kicker">Seiya no Aribai</p>
+  <h1>THE CHRISTMAS ALIBI</h1>
+  <p lang="ja" class="ja-title">聖夜のアリバイ</p>
+  <p>Every light hides a secret.</p>
+  <p class="hint">A murder mystery for two detectives, one screen and two phones. About ninety minutes.</p>
+  <nav>
+    <a class="btn gold" href="tv.html">Open on the TV</a>
+    <a class="btn" href="phone.html">Join on a phone</a>
+    <a class="btn" href="tv.html?demo=1">Demo mode</a>
+  </nav>
+</main>
+<script type="module">
+import { registerServiceWorker } from "./js/ui.js";
+registerServiceWorker({ activate: true });
+</script>
+</body>
+</html>

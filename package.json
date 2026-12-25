@@ -1,0 +1,21 @@
+{
+  "name": "christmas-alibi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "validate": "node tools/validate.mjs data/story.json",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:rules": "node tools/test-rules.cjs",
+    "test:e2e": "playwright test --trace off",
+    "test": "npm run validate && npm run test:unit && npm run test:rules && npm run test:e2e",
+    "test:firebase": "npx -y firebase-tools@14 emulators:exec --project demo-alibi --only auth,database \"playwright test -c tests/firebase/playwright.config.mjs --trace off\"",
+    "build": "node tools/build-site.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "firebase": "^13.5.1",
+    "qrcode-generator": "^2.0.4",
+    "targaryen": "^3.1.0"
+  }
+}

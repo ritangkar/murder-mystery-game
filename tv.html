@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Christmas Alibi: TV</title>
+<meta name="theme-color" content="#14151A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alibi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tv.css">
+</head>
+<body class="tv">
+<div id="bg"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<main id="content" aria-live="polite"></main>
+<p id="caption" role="status"></p>
+<p id="review"></p>
+<div id="progress" aria-label="Chapter progress"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="corner">
+  <span id="offline" class="lamp-lost" hidden>Reconnecting</span>
+  <button id="mute" class="icon-btn" aria-label="Mute">🔊</button>
+  <button id="menu-button" class="icon-btn" aria-label="Menu">☰</button>
+</div>
+<div class="footer">
+  <span id="waiting" role="status"></span>
+  <button id="skip" class="btn small" hidden>Hold to skip</button>
+  <button id="continue" class="btn gold" hidden>Continue ▸</button>
+</div>
+<div id="menu" class="overlay" role="dialog" aria-modal="true" hidden></div>
+<div id="gate" class="overlay" hidden></div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="js/tv/main.js"></script>
+</body>
+</html>

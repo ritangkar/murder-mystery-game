@@ -1,0 +1,17 @@
+:root {
+  --charcoal: #14151a;
+  --raised: #1e2027;
+  --burgundy: #4a1522;
+  --gold: #c9b07a;
+  --ivory: #f3ecdd;
+  --red: #a32a33;
+  --evergreen: #2c4a3c;
+  --muted: #b9b2a3;
+  --paper: #efe7d4;
+  --paper-ink: #2b241c;
+  /* The victim's ink. Only E03, E20 and E25 may use it. */
+  --green-ink: #1d5c38;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --hand: "Klee One", cursive;
+}

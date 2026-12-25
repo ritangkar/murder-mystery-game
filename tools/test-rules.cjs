@@ -1,0 +1,26 @@
+// Dev dependency: npm i -D targaryen. Run from the repository root.
+const t=require("targaryen");
+const rules=JSON.parse(require("fs").readFileSync("database.rules.json","utf8"));
+ const now=Date.now();
+ const base={rooms:{ABCDEF:{meta:{hostUid:"tv",createdAt:1,storyVersion:"1"},slots:{moon:"m"},state:{sceneId:"1.0",beatIndex:0,updatedAt:1},accusation:{confirm:{moon:true}}}}};
+ const db=t.database(rules,base,now); let bad=0;
+ const w=(u,p,v,e)=>{const r=db.as(u?{uid:u}:null).write("/rooms/"+p,v,undefined,now);if(r.allowed!==e){bad++;console.log("RULE FAIL",u,p,JSON.stringify(v),"expected",e,r.info?.slice(-600))}};
+ const rd=(u,p,e)=>{const r=db.as(u?{uid:u}:null).read("/rooms"+p);if(r.allowed!==e){bad++;console.log("READ FAIL",u,p,e)}};
+ rd("x","",false);rd("x","/ABCDEF",false);rd("m","/ABCDEF",true);rd("tv","/ABCDEF",true);rd("x","/ABCDEF/slots",true);rd("x","/ABCDEF/meta",true);rd(null,"/ABCDEF/slots",false);
+ w("tv2","GHJKLM/meta",{hostUid:"tv2",createdAt:now,storyVersion:"1"},true);
+ w("tv2","ABCDEF/meta",{hostUid:"tv2",createdAt:now,storyVersion:"1"},false);
+ w("tv2","bad/meta",{hostUid:"tv2",createdAt:now,storyVersion:"1"},false);
+ w("x","ABCDEF/slots/star","x",true);w("x","ABCDEF/slots/moon","x",false);w("m","ABCDEF/slots/star","m",false);w("x","ZZZZZZ/slots/star","x",false);
+ w("tv","ABCDEF/slots/moon",null,true);w("m","ABCDEF/slots/moon",null,true);w("x","ABCDEF/slots/moon",null,false);w("x","ABCDEF/slots/third","x",false);
+ const st={sceneId:"1.1",beatIndex:0,updatedAt:2};
+ w("tv","ABCDEF/state",st,true);w("m","ABCDEF/state",st,false);w("tv","ABCDEF/delivered/E01",true,true);w("m","ABCDEF/delivered/E01",true,false);
+ w("m","ABCDEF/pinned/E05","moon",true);w("x","ABCDEF/pinned/E05","moon",false);w("m","ABCDEF/pinned/E05",null,true);
+ w("m","ABCDEF/answers/P1/moon",{a:"toru"},true);w("m","ABCDEF/answers/P1/star",{a:"toru"},false);w("tv","ABCDEF/answers/P1/moon",null,true);
+ w("m","ABCDEF/notes/n1",{uid:"m",text:"hi",at:1},true);w("m","ABCDEF/notes/n1",{uid:"z",text:"hi",at:1},false);
+ w("m","ABCDEF/read/moon/E01",true,true);w("m","ABCDEF/read/star/E01",true,false);
+ w("m","ABCDEF/interviews/HA1",{by:"moon",at:1},true);w("m","ABCDEF/hints/P1",3,true);w("m","ABCDEF/hints/P1",4,false);
+ w("m","ABCDEF/accusation/draft/who","mizuno",true);w("m","ABCDEF/accusation/confirm/moon",true,true);w("m","ABCDEF/accusation/confirm/star",false,true);w("m","ABCDEF/accusation/confirm/star",true,false);
+ w("m","ABCDEF/accusation/submitted",true,false);w("tv","ABCDEF/accusation/submitted",true,true);
+ w("tv","ABCDEF",null,true);w("m","ABCDEF",null,false);w("m","ABCDEF/junk",1,false);w("m","ABCDEF/names/moon","Aki",true);w("m","ABCDEF/presence/moon",{online:true},true);w("tv","ABCDEF/presence/tv",{online:true},true);
+ console.log("rules tests done, failures:",bad);
+process.exit(bad?1:0);
